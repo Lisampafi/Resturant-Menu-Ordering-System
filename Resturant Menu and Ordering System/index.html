@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Table| Fine South African Dining</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #c62828;
+            --secondary: #ff9800;
+            --dark: #2c2c2c;
+            --light: #f5f5f5;
+            --accent: #4caf50;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: #f9f9f9;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: none;
+            border: 2px solid var(--primary);
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 30px;
+            color: var(--primary);
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-header h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin: 0;
+            flex: 1;
+            margin-right: 1rem;
+        }
+
+        .menu-item-price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .menu-item-content p {
+            color: #666;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Reservation Section */
+        .reservation {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8));
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .reservation-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .reservation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-slide {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .testimonial-dot.active {
+            background-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-column p, .footer-column ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-item-image {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">THE<span>TABLE</span></div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#reservation">Reservations</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Image -->
+    <section class="hero" id="home">
+        <!-- Add your hero image here -->
+        <img src="images/interior.jpg" alt="Restaurant Interior" class="hero-bg">
+        <div class="container">
+            <h1>The Table Fine Dining </h1>
+            <p>Experience the pinnacle of culinary excellence where South African heritage meets contemporary sophistication in an atmosphere of refined elegance.</p>
+            <a href="#reservation" class="btn">Make a Reservation</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Story</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Established in 2010, The Table has redefined fine dining in South Africa. Our philosophy centers on creating exceptional culinary experiences that honor our diverse heritage while embracing contemporary sophistication.</p>
+                    <p>Our award-winning chefs craft each dish with precision, using the finest locally-sourced ingredients to create a symphony of flavors that tell the story of our nation's rich culinary landscape.</p>
+                    <p>>Within our elegant dining room, adorned with contemporary African art and bespoke furnishings, we welcome guests to experience impeccable service, an extensive wine collection, and memories that linger long after the final course.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Add your about image here -->
+                    <img src="images/interior.jpg" alt="Restaurant Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section menu" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Menu</h2>
+            </div>
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="starters">Starters</button>
+                <button class="category-btn" data-category="mains">Main Courses</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+                <button class="category-btn" data-category="wine">Wine Selection</button>
+            </div>
+            <div class="menu-items">
+                <!-- Menu items will be dynamically generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="section reservation" id="reservation">
+        <!-- Add your reservation background image here -->
+        <img src="images/exterior.jpg" alt="Restaurant Table Setting" class="reservation-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Make a Reservation</h2>
+            </div>
+           <!-- Formspree Form -->
+            <form class="reservation-form" id="reservationForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <input type="hidden" name="_subject" value="New Reservation - The Table">
+                <input type="hidden" name="_template" value="table">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests *</label>
+                        <select id="guests" name="guests" class="form-control" required>
+                            <option value="">Select...</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5 People</option>
+                            <option value="6">6 People</option>
+                            <option value="7+">7+ People</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred Date *</label>
+                        <input type="date" id="date" name="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time *</label>
+                        <select id="time" name="time" class="form-control" required>
+                            <option value="">Select...</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="18:30">6:30 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="19:30">7:30 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="occasion">Special Occasion (Optional)</label>
+                    <select id="occasion" name="occasion" class="form-control">
+                        <option value="">None</option>
+                        <option value="Birthday">Birthday</option>
+                        <option value="Anniversary">Anniversary</option>
+                        <option value="Business Dinner">Business Dinner</option>
+                        <option value="Date Night">Date Night</option>
+                        <option value="Family Celebration">Family Celebration</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="requests">Special Requests</label>
+                    <textarea id="requests" name="requests" class="form-control" rows="4" placeholder="Any dietary requirements, accessibility needs, or special requests..."></textarea>
+                </div>
+                <button type="submit" class="btn" id="submitBtn">
+                    <span class="btn-text">Reserve Table</span>
+                    <span class="btn-loading" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i> Processing...
+                    </span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-text">"From the moment we entered, we were transported to a world of elegance and culinary excellence. The staff anticipated our every need, and the chef's tasting menu was an unforgettable journey through South African flavors."</p>
+                    <p class="testimonial-author">- Sarah Johnson</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Amazing atmosphere and even better food. The wood-fired pizza was to die for, and the service was exceptional. Highly recommend!"</p>
+                    <p class="testimonial-author">- Michael Rodriguez</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"The Table redefines fine dining in South Africa. The wine pairing was exceptional, and each course was a masterpiece. We celebrated our anniversary here and felt truly special throughout the evening."</p>
+                    <p class="testimonial-author">- Emily and James Wilson</p>
+                </div>
+                <div class="testimonial-controls">
+                    <div class="testimonial-dot active" data-slide="0"></div>
+                    <div class="testimonial-dot" data-slide="1"></div>
+                    <div class="testimonial-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 12 Heritage Square, Cape Town, 8001</p>
+                    <p><i class="fas fa-phone"></i> (021) 461-8888</p>
+                    <p><i class="fas fa-envelope"></i> reservations@thetable.co.za</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Thursday: 11am - 10pm</p>
+                    <p>Friday - Saturday: 11am - 11pm</p>
+                      <p>Sunday: 12pm - 3pm (Lunch Only)</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 The Table. All rights reserved. | Crafted with excellence in South Africa</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // Complete Menu Data with image paths - FIXED for Rands
+    const menuItems = [
+        {
+            id: 1,
+            name: "Bruschetta Classica",
+            description: "Toasted bread topped with fresh tomatoes, basil, and garlic",
+            price: "R250",
+            category: "starters",
+            image: "images/bruschetta.jpg"
+        },
+        {
+            id: 2,
+            name: "Caprese Salad",
+            description: "Fresh mozzarella, tomatoes, and basil drizzled with balsamic glaze",
+            price: "R110",
+            category: "starters",
+            image: "images/caprese salad.jpg"
+        },
+        {
+            id: 3,
+            name: "Spaghetti Carbonara",
+            description: "Classic Roman pasta with eggs, cheese, pancetta, and black pepper",
+            price: "R300",
+            category: "mains",
+            image: "images/carbonara.jpg"
+        },
+        {
+            id: 4,
+            name: "Fettuccine Alfredo",
+            description: "Fresh fettuccine tossed in a creamy Parmesan sauce",
+            price: "R150",
+            category: "mains",
+            image: "images/Fettuccine Alfredo.jpg"
+        },
+        {
+            id: 5,
+            name: "Margherita Pizza",
+            description: "Classic pizza with tomato sauce, fresh mozzarella, and basil",
+            price: "R95",
+            category: "mains",
+            image: "images/margherita.jpg"
+        },
+        {
+            id: 6,
+            name: "Quattro Stagioni",
+            description: "Four seasons pizza with artichokes, mushrooms, ham, and olives",
+            price: "R185",
+            category: "mains",
+            image: "images/Quattro Stagioni.jpg"
+        },
+        {
+            id: 7,
+            name: "Tiramisu",
+            description: "Classic Italian dessert with coffee-soaked ladyfingers and mascarpone",
+            price: "R85",
+            category: "desserts",
+            image: "images/tiramisu.jpg"
+        },
+        {
+            id: 8,
+            name: "Panna Cotta",
+            description: "Silky vanilla custard with a berry compote",
+            price: "R75",
+            category: "desserts",
+            image: "images/panna cotta.jpg"
+        },
+        {
+            id: 9,
+            name: "Lasagna Bolognese",
+            description: "Layers of pasta with rich meat sauce and cheese",
+            price: "R280",
+            category: "mains",
+            image: "images/lasagna.jpg"
+        },
+        {
+            id: 10,
+            name: "Minestrone Soup",
+            description: "Hearty vegetable soup with beans and pasta",
+            price: "R65",
+            category: "Starters",
+            image: "images/Minestrone Soup.jpg"
+        },
+        {
+            id: 11,
+            name: "Gelato Trio",
+            description: "A selection of three homemade Italian gelato flavors",
+            price: "R70",
+            category: "desserts",
+            image: "images/Gelato Trio.jpg"
+        },
+        {
+            id: 12,
+            name: "Soda",
+            description: "Refreshing soda made with flavored syrup and sparkling water",
+            price: "R45",
+            category: "drinks",
+            image: "images/soda.jpg"
+        },
+        {
+            id: 13,
+            name: "Espresso",
+            description: "Strong and rich Italian coffee served in a small cup",
+            price: "R35",
+            category: "drinks",
+            image: "images/espresso.jpg"
+        },
+        {
+            id: 14,
+            name: "Chicken Parmigiana",
+            description: "A breaded chicken breast, covered in tomato sauce, and topped with mozzarella and Parmesan cheeses",
+            price: "R320",
+            category: "mains",
+            image: "images/Chicken-Parmigiana.jpg"
+        },
+        {
+            id: 15,
+            name: "Calamari Fritti",
+            description: "Tender, battered calamari rings and tentacles fried to golden perfection",
+            price: "R120",
+            category: "starters",
+            image: "images/calamari.jpg"
+        }, 
+        {
+            id: 16,
+            name: "House Wine",
+            description: "A selection of our finest red and white house wines",
+            price: "R85",
+            category: "wine",
+            image: "images/house wine.jpg"
+        }, 
+        {
+            id: 17,
+            name: "Salmon Ceviche",
+            description: "Fresh salmon marinated in citrus juices, mixed with onions, cilantro, and peppers",
+            price: "R180",
+            category: "appetizers",
+            image: "images/salmon-ceviche.jpg"
+        }, 
+        {
+            id: 18,
+            name: "Death by Chocolate",
+            description: "White chocolate ganache, dark chocolate mousse, fresh berries, chocolate meringue",
+            price: "R95",
+            category: "desserts",
+            image: "images/chocolate.jpg"
+        },       
+        {
+            id: 19,
+            name: "Grilled Chicken Breast",
+            description: "Grilled Cajun or herbed lemon chicken breast with side salad or fries or roasted vegetables",
+            price: "R290",
+            category: "main courses",
+            image: "images/Grilled Chicken.jpg"
+        },       
+        {
+            id: 20,
+            name: "Pork Ribeye on Bone",
+            description: "Grilled 300g pork with mung bean salad & salsa",
+            price: "R350",
+            category: "main courses",
+            image: "images/Pork Ribeye.jpg"
+        },       
+        {
+            id: 21,
+            name: "Nutella Brioche Pizza",
+            description: "Vanilla ice cream, hazelnut praline, mixed berries",
+            price: "R100",
+            category: "desserts",
+            image: "images/BRIOCHE.jpg"
+        },       
+        {
+            id: 22,
+            name: "Eton Mess",
+            description: "Strawberries, marbled meringue, Greek yoghurt, vanilla ice cream",
+            price: "R90",
+            category: "desserts",
+            image: "images/Eton mess.jpg"
+        },       
+        {
+            id: 23,
+            name: "Baklava & Ice Cream",
+            description: "Crispy layers of phyllo, almond, cinnamon, spiced orange syrup",
+            price: "R85",
+            category: "desserts",
+            image: "images/Baklava.jpg"
+        },       
+        {
+            id: 24,
+            name: "Seared Tuna",
+            description: "Served rare in a tomato elderflower gazpacho with olive, edamame, cucumber, yuzu salsa verde",
+            price: "R395",
+            category: "appetizers",
+            image: "images/Tuna.jpg"
+        },   
+        {
+            id: 25,
+            name: "Raw Juice",
+            description: "Freshly squeezed on site with optional ginger",
+            price: "R55",
+            category: "drinks",
+            image: "images/Juice.jpg"
+        },   
+        {
+            id: 26,
+            name: "Granita",
+            description: "Crushed ice infusions", 
+            price: "R45",
+            category: "drinks",
+            image: "images/GRANITA.jpg"
+        },
+         {
+                id: 27,
+                name: "Stellenbosch Cabernet",
+                description: "Estate wine selection, 2018 vintage",
+                price: "R280",
+                category: "wine",
+                image: "images/Stellenbosch Cabernet.jpg"
+            },
+            {
+                id: 28,
+                name: "Springbok Carpaccio",
+                description: "Thinly sliced springbok with truffle oil and micro herbs",
+                price: "R165",
+                category: "mains",
+                image: "images/Springbok Carpaccio.jpg"
+            },
+            {
+                id: 29,
+                name: "Chocolate & Rooibos Delice",
+                description: "Dark chocolate mousse with rooibos tea infusion and berry compote",
+                price: "R125",
+                category: "desserts",
+                image: "images/Chocolate and Rooibos Delice.jpg"
+            },
+            {
+                id: 30,
+                name: "Chenin Blanc Reserve",
+                description: "Award-winning white wine, 2020 vintage",
+                price: "R240",
+                category: "wine",
+                image: "images/Chenin Blanc.jpg"
+            },
+            {
+                id: 8,
+                name: "Ostrich Fillet",
+                description: "Grilled ostrich with red wine reduction and roasted root vegetables",
+                price: "R380",
+                category: "mains",
+                image: "images/Ostrich Fillet.jpg"
+            },
+    ];
+
+   // DOM Elements
+    const menuItemsContainer = document.querySelector('.menu-items');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const reservationForm = document.getElementById('reservationForm');
+    const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+    const testimonialDots = document.querySelectorAll('.testimonial-dot');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const nav = document.querySelector('nav');
+
+    // Initialize Menu
+    function initMenu() {
+        displayMenuItems(menuItems);
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                filterMenuItems(category);
+            });
+        });
+    }
+
+    // Display Menu Items
+    function displayMenuItems(items) {
+        menuItemsContainer.innerHTML = '';
+        
+        if (items.length === 0) {
+            menuItemsContainer.innerHTML = '<p class="no-items">No items found in this category.</p>';
+            return;
+        }
+        
+        items.forEach(item => {
+            const menuItemElement = document.createElement('div');
+            menuItemElement.classList.add('menu-item');
+            menuItemElement.setAttribute('data-category', item.category);
+            
+            menuItemElement.innerHTML = `
+                <div class="menu-item-image">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3>${item.name}</h3>
+                        <span class="menu-item-price">${item.price}</span>
+                    </div>
+                    <p>${item.description}</p>
+                </div>
+            `;
+            
+            menuItemsContainer.appendChild(menuItemElement);
+        });
+    }
+
+     // Handle Reservation Form Submission with Formspree
+    function handleReservationForm(e) {
+        e.preventDefault();
+        
+        // Get form elements
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoading = submitBtn.querySelector('.btn-loading');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Show loading state
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline';
+        submitBtn.disabled = true;
+        
+        // Get form data
+        const formData = new FormData(reservationForm);
+        
+        // Send to Formspree
+        fetch('https://formspree.io/f/xdoqnpae', { // Replace with your Formspree endpoint
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                // Show success message
+                successMessage.style.display = 'block';
+                reservationForm.style.display = 'none';
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+                
+                // Reset form (optional - since we're hiding it)
+                reservationForm.reset();
+            } else {
+                throw new Error('Form submission failed');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Sorry, there was an error submitting your reservation. Please try again or call us directly at (021) 461-8888.');
+        })
+        .finally(() => {
+            // Reset button state
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+            submitBtn.disabled = false;
+        });
+    }
+
+    // Testimonial Slider
+    let currentSlide = 0;
+
+    function showSlide(n) {
+        testimonialSlides.forEach(slide => slide.classList.remove('active'));
+        testimonialDots.forEach(dot => dot.classList.remove('active'));
+        
+        currentSlide = (n + testimonialSlides.length) % testimonialSlides.length;
+        
+        testimonialSlides[currentSlide].classList.add('active');
+        testimonialDots[currentSlide].classList.add('active');
+    }
+
+    function initTestimonialSlider() {
+        // Add click events to dots
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Auto-advance slides every 5 seconds
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+    }
+
+    // Mobile Menu Toggle
+    function initMobileMenu() {
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+    }
+
+    // Smooth Scrolling for Anchor Links
+    function initSmoothScrolling() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    }
+
+    // Initialize the application
+    function init() {
+        initMenu();
+        initTestimonialSlider();
+        initMobileMenu();
+        initSmoothScrolling();
+        
+        // Add event listener to reservation form
+        if (reservationForm) {
+            reservationForm.addEventListener('submit', handleReservationForm);
+        }
+        
+        // Set minimum date for reservation to today
+        const today = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            dateInput.setAttribute('min', today);
+        }
+        
+        // Add header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '0.8rem 0';
+                header.style.backgroundColor = 'rgba(26, 26, 26, 0.98)';
+            } else {
+                header.style.padding = '1.2rem 0';
+                header.style.backgroundColor = 'rgba(26, 26, 26, 0.95)';
+            }
+        });
+    }
+
+    // Run initialization when DOM is loaded
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
